@@ -1,8 +1,7 @@
 ---
 description: Windows 下用 conda 环境 python 跑多行代码
-alwaysApply: true
+alwaysApply: false
 ---
-
 # Windows 多行 Python
 
 优先：`conda activate <env>` 后用 `python -c`，用 `;` 或 `&&` 链接（pwsh 7）：
