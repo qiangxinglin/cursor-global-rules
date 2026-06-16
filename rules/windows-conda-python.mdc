@@ -1,0 +1,22 @@
+---
+description: Windows 下用 conda 环境 python 跑多行代码
+alwaysApply: true
+---
+
+# Windows 多行 Python
+
+优先：`conda activate <env>` 后用 `python -c`，用 `;` 或 `&&` 链接（pwsh 7）：
+
+```powershell
+conda activate <env>; python -c @'
+...
+'@
+```
+
+备选：
+- `conda activate <env> && python -c @'...'@`
+- `<conda_prefix>/envs/<env>/python.exe -c @'...'@`
+
+禁止：
+- `conda run ... python -c @'...'@`（`-c` 不支持换行）
+- 未 activate 且未用绝对路径就直接 `python`
