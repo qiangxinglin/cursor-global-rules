@@ -1,21 +1,23 @@
 ---
-description: Windows 下用 conda 环境 python 跑多行代码
+description: Windows Powershell & Python env selection
 alwaysApply: false
 ---
-# Windows 多行 Python
+# Windows + PowerShell（多行命令书写）
 
-优先：`conda activate <env>` 后用 `python -c`，用 `;` 或 `&&` 链接（pwsh 7）：
+在 PowerShell 下编写**多行指令/多行参数**时，统一使用 here-doc / here-string 形式（适用于 `python -c @'... '@`、`git commit -m @'...'@` 多行 message 等）。
 
-```powershell
-conda activate <env>; python -c @'
-...
-'@
-```
+# Python（环境与执行方式）
 
-备选：
-- `conda activate <env> && python -c @'...'@`
-- `<conda_prefix>/envs/<env>/python.exe -c @'...'@`
+## 选择/进入 Python 环境
+
+下列两种写法本质都是"进入对应环境后再执行 Python"：
+
+- **conda**：`conda activate <env>; python ...`
+- **uv (pyproject)**：`uv run python ...`
+
+备选（不 activate 直接跑 conda env python）：
+- `<conda_prefix>/envs/<env>/python ...`
 
 禁止：
-- `conda run ... python -c @'...'@`（`-c` 不支持换行）
+- `conda run <env> python -c @'...'@`
 - 未 activate 且未用绝对路径就直接 `python`
