@@ -3,7 +3,7 @@ description: 判断文件/结果“不存在”前的两条铁律
 alwaysApply: true
 ---
 
-# 不要轻易断定“文件不存在 / 没有结果”
+# 不要轻易断定“文件不存在 / Shell 没有结果”
 
 1. **索引有盲区**：`Grep`/`Glob` 依赖索引，媒体、二进制、被 `.gitignore`/`.cursorignore` 忽略及各类默认忽略的文件（如 `*.mp4`/`*.dll`/`*.exe`/`*.so`/`*.pdf`/`*.csv`/图片/音频等）可能搜不到。搜不到 ≠ 不存在，需用 shell 目录枚举再确认（Windows 用 `Get-ChildItem`，Linux/macOS 用 `ls`/`find`）。
 
