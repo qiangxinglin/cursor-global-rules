@@ -1,0 +1,3 @@
+# Math Equation
+When writing math in Cursor chat replies (not in docs/Markdown files you edit), use \(...\) for inline and $$...$$ for block. 
+Do not use single $...$ for inline math. Avoid nesting delimiters (no \( inside \[...\]).
